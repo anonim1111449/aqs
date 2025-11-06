@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Səni Sevirəm Mələk 💖</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("menim-sekilim.jpg"); /* Öz şəkil yolunu buraya yaz */
+      background-size: cover;
+      background-position: center;
+      font-family: "Poppins", cursive, sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 15px rgba(255, 0, 100, 0.8);
+      z-index: 10;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff66b2, 0 0 20px #ff66b2; }
+      to { text-shadow: 0 0 25px #ff99cc, 0 0 45px #ff99cc; }
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff4b6e;
+      transform: rotate(45deg);
+      animation: fly 6s linear infinite;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff4b6e;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes fly {
+      0% { opacity: 1; transform: translate(0, 0) rotate(45deg); }
+      100% { opacity: 0; transform: translate(var(--x-move), var(--y-move)) rotate(45deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Səni Sevirəm Mələk ❤️</h1>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      
+      // Başlama nöqtəsi (ekranın kənarları)
+      const side = Math.random();
+      if (side < 0.25) {
+        heart.style.left = '-20px';
+        heart.style.top = Math.random() * 100 + 'vh';
+        heart.style.setProperty('--x-move', '120vw');
+        heart.style.setProperty('--y-move', (Math.random() * -100) + 'vh');
+      } else if (side < 0.5) {
+        heart.style.left = '100vw';
+        heart.style.top = Math.random() * 100 + 'vh';
+        heart.style.setProperty('--x-move', '-120vw');
+        heart.style.setProperty('--y-move', (Math.random() * -100) + 'vh');
+      } else {
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = '110vh';
+        heart.style.setProperty('--x-move', (Math.random() * 50 - 25) + 'vw');
+        heart.style.setProperty('--y-move', '-120vh');
+      }
+
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 250);
+  </script>
+</body>
+</html>
